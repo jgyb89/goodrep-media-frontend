@@ -57,7 +57,7 @@ export const DEFAULT_CONSULT_ART = Object.freeze({
 export const LEGAL_LINKS = Object.freeze([
   {
     label: "Terms of Service",
-    href: "https://goodrep.media/terms-of-service/",
+    href: "/terms-of-service/",
   },
   {
     label: "Privacy Policy",
