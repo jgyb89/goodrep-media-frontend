@@ -9,7 +9,7 @@ export const metaData = {
 
 export const heroData = {
   breadcrumb: [
-    { label: "Our Work", href: "/work" },
+    { label: "Our Work", href: "/work/" },
     { label: "Coral Breeze Services", current: true },
   ],
   kicker: "CASE STUDY // WEBSITE DESIGN & BRANDING",

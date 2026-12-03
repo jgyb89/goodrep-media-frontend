@@ -50,7 +50,6 @@ const { title, image, blocks = [] } = Astro.props;
           {
             blocks.map((block) => (
               <div class="case-narrative__block">
-                <h3 class="case-narrative__kicker">{block.kicker}</h3>
                 <p class="case-narrative__text">{block.text}</p>
               </div>
             ))

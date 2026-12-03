@@ -8,7 +8,7 @@ export const metaData = {
 
 export const heroData = {
   breadcrumb: [
-    { label: "Services", href: "/services" },
+    { label: "Services", href: "/services/" },
     { label: "Link Building Services" },
   ],
   kicker: "LINK BUILDING SERVICES",
@@ -489,7 +489,7 @@ export const readyData = {
   },
   secondaryCta: {
     label: "View Our Work",
-    href: "/work",
+    href: "/work/",
   },
   art: {
     blob: {

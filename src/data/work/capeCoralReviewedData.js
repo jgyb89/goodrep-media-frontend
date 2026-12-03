@@ -9,7 +9,7 @@ export const metaData = {
 
 export const heroData = {
   breadcrumb: [
-    { label: "Our Work", href: "/work" },
+    { label: "Our Work", href: "/work/" },
     { label: "Cape Coral Reviewed", current: true },
   ],
   kicker: "CASE STUDY // FULL-FUNNEL GROWTH & HEADLESS WEB APP",

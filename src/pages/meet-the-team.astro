@@ -52,7 +52,6 @@ const teamSchema = {
           <span aria-current="page">Meet the Team</span>
         </nav>
 
-        <span class="team-hero__kicker">{teamHeroData.kicker}</span>
         <h1 class="team-hero__title">
           {teamHeroData.titleTop}{" "}
           <span class="text-cyan">{teamHeroData.titleHighlight}</span>
@@ -387,15 +386,10 @@ const teamSchema = {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      padding: 0.35rem 0.9rem;
-      border-radius: 999px;
-      background: var(--color-light);
-      border: 1px solid var(--color-border);
       font-size: 0.82rem;
       font-weight: 600;
       color: var(--color-muted);
       margin-bottom: 1rem;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
 
     .team-breadcrumb a {
@@ -687,16 +681,11 @@ const teamSchema = {
       bottom: 12px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(15, 23, 42, 0.78);
-      backdrop-filter: blur(4px);
       color: var(--color-light);
       font-family: var(--font-heading);
       font-size: 0.78rem;
       font-weight: 700;
       letter-spacing: 0.08em;
-      padding: 0.2rem 0.65rem;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.28);
       z-index: 2;
       pointer-events: none;
     }
@@ -774,9 +763,6 @@ const teamSchema = {
       font-weight: 600;
       letter-spacing: 0.03em;
       color: var(--color-cyan-dark);
-      background: var(--color-cyan-soft);
-      padding: 0.28rem 0.85rem;
-      border-radius: 999px;
       margin: 0 0 1rem;
       text-wrap: balance;
     }

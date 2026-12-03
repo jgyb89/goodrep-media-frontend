@@ -14,7 +14,6 @@ import { stats, projects } from "../data/work/directoryData.js";
   <section class="work-hero">
     <div class="container work-hero__container">
       <div class="work-hero__content">
-        <span class="work-hero__kicker">OUR PORTFOLIO &amp; PROVEN RESULTS</span>
         <h1 class="work-hero__title">
           Real Results For <span class="text-cyan">Real Small Businesses</span>
         </h1>
@@ -332,7 +331,6 @@ import { stats, projects } from "../data/work/directoryData.js";
   <section class="consult" id="consultation">
     <div class="container consult__layout">
       <div class="consult__intro" data-reveal>
-        <p class="consult__kicker">Start your project today</p>
         <h2 class="consult__title">Let's Discuss Your Business Growth</h2>
         <p class="consult__text">
           Tell us about your company and marketing goals. We'll outline what works best in your local market and provide a clear, flat-rate pricing plan.
@@ -356,7 +354,7 @@ import { stats, projects } from "../data/work/directoryData.js";
     </div>
   </section>
 
-  <!-- GSAP ANIMATIONS -->
+  <!-- GSAP ANIMATIONS & PROJECT MODAL -->
   <script>
     import { gsap } from "gsap";
     import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -364,253 +362,328 @@ import { stats, projects } from "../data/work/directoryData.js";
 
     gsap.registerPlugin(ScrollTrigger);
 
-    const mm = gsap.matchMedia();
+    let workMm: gsap.MatchMedia | null = null;
+    let cleanupParallax: (() => void) | null = null;
+    let modalAbort: AbortController | null = null;
 
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.from(".work-hero__content > *", {
-        y: 30,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.15,
-        ease: "power3.out",
-        delay: 0.2,
-      });
-
-      gsap.from(".work-hero__blob", {
-        scale: 0.85,
-        opacity: 0,
-        duration: 1.1,
-        ease: "power3.out",
-        delay: 0.2,
-      });
-
-      gsap.from(".work-hero__main", {
-        scale: 0.9,
-        opacity: 0,
-        duration: 1,
-        ease: "power3.out",
-        delay: 0.3,
-        clearProps: "transform,opacity",
-      });
-
-      gsap.from(".work-hero__float", {
-        scale: 0.75,
-        opacity: 0,
-        duration: 0.9,
-        stagger: 0.15,
-        ease: "back.out(1.5)",
-        delay: 0.45,
-        clearProps: "transform,opacity",
-      });
-
-      // 2.5D Pointer Parallax on Hero Graphic (matching /services/digital-media-production)
-      const workHero = document.querySelector<HTMLElement>(".work-hero");
-      if (workHero) {
-        attachPointerParallax(workHero);
+    function cleanupWorkPage() {
+      if (modalAbort) {
+        modalAbort.abort();
+        modalAbort = null;
+      }
+      if (cleanupParallax) {
+        cleanupParallax();
+        cleanupParallax = null;
+      }
+      if (workMm) {
+        workMm.revert();
+        workMm = null;
       }
 
-      gsap.utils.toArray<HTMLElement>("[data-float]").forEach((el, i) => {
-        gsap.to(el, {
-          yPercent: -10,
-          rotation: i % 2 ? 3 : -3,
-          duration: 2.2 + (i % 3) * 0.4,
-          ease: "sine.inOut",
-          yoyo: true,
-          repeat: -1,
-          delay: (i % 4) * 0.15,
+      const modal = document.querySelector<HTMLDialogElement>("#project-detail-modal");
+      if (modal) {
+        if (typeof modal.close === "function" && modal.open) {
+          modal.close();
+        } else {
+          modal.removeAttribute("open");
+        }
+      }
+      document.body.style.overflow = "";
+    }
+
+    function initWorkPage() {
+      cleanupWorkPage();
+
+      const modal = document.querySelector<HTMLDialogElement>("#project-detail-modal");
+      if (!modal) return;
+
+      workMm = gsap.matchMedia();
+
+      workMm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.from(".work-hero__content > *", {
+          y: 30,
+          opacity: 0,
+          duration: 0.8,
+          stagger: 0.15,
+          ease: "power3.out",
+          delay: 0.2,
         });
-      });
 
-      // Stats Bar Cards Entrance, Number Counter & Meter Animations (matching case-stats)
-      const statsBarGrid = document.querySelector(".stats-bar__grid");
-      if (statsBarGrid) {
-        gsap.fromTo(
-          statsBarGrid.querySelectorAll(".stat-card"),
-          { y: 34, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.7,
-            stagger: 0.12,
-            ease: "power3.out",
-            clearProps: "transform,opacity",
-            scrollTrigger: {
-              trigger: statsBarGrid,
-              start: "top 85%",
-              once: true,
-            },
-          }
-        );
+        gsap.from(".work-hero__blob", {
+          scale: 0.85,
+          opacity: 0,
+          duration: 1.1,
+          ease: "power3.out",
+          delay: 0.2,
+        });
 
-        // Counter number animations
-        gsap.utils
-          .toArray<HTMLElement>("[data-stat-counter]", statsBarGrid)
-          .forEach((counterEl) => {
-            const targetVal = Number(counterEl.dataset.statCounter || "0");
-            const decimals = Number(counterEl.dataset.statDecimals || "0");
-            const counterObj = { val: 0 };
+        gsap.from(".work-hero__main", {
+          scale: 0.9,
+          opacity: 0,
+          duration: 1,
+          ease: "power3.out",
+          delay: 0.3,
+          clearProps: "transform,opacity",
+        });
 
-            gsap.to(counterObj, {
-              val: targetVal,
-              duration: 1.6,
-              ease: "power2.out",
-              onUpdate: () => {
-                counterEl.textContent = counterObj.val.toFixed(decimals);
-              },
+        gsap.from(".work-hero__float", {
+          scale: 0.75,
+          opacity: 0,
+          duration: 0.9,
+          stagger: 0.15,
+          ease: "back.out(1.5)",
+          delay: 0.45,
+          clearProps: "transform,opacity",
+        });
+
+        // 2.5D Pointer Parallax on Hero Graphic (matching /services/digital-media-production)
+        const workHero = document.querySelector<HTMLElement>(".work-hero");
+        if (workHero) {
+          cleanupParallax = attachPointerParallax(workHero);
+        }
+
+        gsap.utils.toArray<HTMLElement>("[data-float]").forEach((el, i) => {
+          gsap.to(el, {
+            yPercent: -10,
+            rotation: i % 2 ? 3 : -3,
+            duration: 2.2 + (i % 3) * 0.4,
+            ease: "sine.inOut",
+            yoyo: true,
+            repeat: -1,
+            delay: (i % 4) * 0.15,
+          });
+        });
+
+        // Stats Bar Cards Entrance, Number Counter & Meter Animations (matching case-stats)
+        const statsBarGrid = document.querySelector(".stats-bar__grid");
+        if (statsBarGrid) {
+          gsap.fromTo(
+            statsBarGrid.querySelectorAll(".stat-card"),
+            { y: 34, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.7,
+              stagger: 0.12,
+              ease: "power3.out",
+              clearProps: "transform,opacity",
               scrollTrigger: {
                 trigger: statsBarGrid,
                 start: "top 85%",
                 once: true,
               },
-            });
-          });
+            }
+          );
 
-        // Meter fill animations
-        gsap.utils
-          .toArray<HTMLElement>("[data-stat-bar]", statsBarGrid)
-          .forEach((barEl) => {
-            const scaleTarget = Number(barEl.dataset.statBar || "1");
-            gsap.fromTo(
-              barEl,
-              { scaleX: 0 },
-              {
-                scaleX: scaleTarget,
-                duration: 1.4,
-                ease: "power3.out",
+          // Counter number animations
+          gsap.utils
+            .toArray<HTMLElement>("[data-stat-counter]", statsBarGrid)
+            .forEach((counterEl) => {
+              const targetVal = Number(counterEl.dataset.statCounter || "0");
+              const decimals = Number(counterEl.dataset.statDecimals || "0");
+              const counterObj = { val: 0 };
+
+              gsap.to(counterObj, {
+                val: targetVal,
+                duration: 1.6,
+                ease: "power2.out",
+                onUpdate: () => {
+                  counterEl.textContent = counterObj.val.toFixed(decimals);
+                },
                 scrollTrigger: {
                   trigger: statsBarGrid,
                   start: "top 85%",
                   once: true,
                 },
-              }
-            );
-          });
-      }
+              });
+            });
 
-      gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((el) => {
-        gsap.from(el, {
-          y: 40,
-          opacity: 0,
-          duration: 0.8,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: el,
-            start: "top 85%",
-            once: true,
-          },
+          // Meter fill animations
+          gsap.utils
+            .toArray<HTMLElement>("[data-stat-bar]", statsBarGrid)
+            .forEach((barEl) => {
+              const scaleTarget = Number(barEl.dataset.statBar || "1");
+              gsap.fromTo(
+                barEl,
+                { scaleX: 0 },
+                {
+                  scaleX: scaleTarget,
+                  duration: 1.4,
+                  ease: "power3.out",
+                  scrollTrigger: {
+                    trigger: statsBarGrid,
+                    start: "top 85%",
+                    once: true,
+                  },
+                }
+              );
+            });
+        }
+
+        gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((el) => {
+          gsap.from(el, {
+            y: 40,
+            opacity: 0,
+            duration: 0.8,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: el,
+              start: "top 85%",
+              once: true,
+            },
+          });
         });
       });
-    });
 
-    // Project Detail Modal Controller
-    function initProjectModal() {
-      const modal = document.querySelector<HTMLDialogElement>('#project-detail-modal');
-      const backdrop = document.querySelector<HTMLElement>('#project-modal-backdrop');
-      const closeBtn = document.querySelector<HTMLButtonElement>('#project-modal-close');
-      const cards = document.querySelectorAll<HTMLElement>('[data-project-card]');
-      const panels = document.querySelectorAll<HTMLElement>('[data-modal-panel]');
+      // Project Detail Modal Controller
+      const backdrop = document.querySelector<HTMLElement>("#project-modal-backdrop");
+      const closeBtn = document.querySelector<HTMLButtonElement>("#project-modal-close");
+      const cards = document.querySelectorAll<HTMLElement>("[data-project-card]");
+      const panels = document.querySelectorAll<HTMLElement>("[data-modal-panel]");
 
-      if (!modal || !cards.length || !panels.length) return;
+      if (!cards.length || !panels.length) return;
 
+      modalAbort = new AbortController();
+      const { signal } = modalAbort;
       let activeTrigger: HTMLElement | null = null;
 
       function openModal(idx: number, triggerEl?: HTMLElement) {
         if (triggerEl) activeTrigger = triggerEl;
 
         panels.forEach((panel) => {
-          panel.style.display = 'none';
-          panel.classList.remove('is-active');
+          panel.style.display = "none";
+          panel.classList.remove("is-active");
         });
 
         const activePanel = document.querySelector<HTMLElement>(`[data-modal-panel="${idx}"]`);
         if (activePanel) {
-          activePanel.style.display = '';
+          activePanel.style.display = "";
           void activePanel.offsetWidth; // Force reflow for CSS keyframe animation restart
-          activePanel.classList.add('is-active');
+          activePanel.classList.add("is-active");
         }
 
-        if (typeof modal.showModal === 'function') {
+        if (typeof modal.showModal === "function") {
           if (!modal.open) {
             modal.showModal();
           }
         } else {
-          modal.setAttribute('open', '');
+          modal.setAttribute("open", "");
         }
 
-        document.body.style.overflow = 'hidden';
+        document.body.style.overflow = "hidden";
         closeBtn?.focus();
       }
 
-      function closeModal() {
-        if (typeof modal.close === 'function') {
+      function closeModal(restoreFocus = true) {
+        if (typeof modal.close === "function") {
           if (modal.open) {
             modal.close();
           }
         } else {
-          modal.removeAttribute('open');
+          modal.removeAttribute("open");
         }
 
-        document.body.style.overflow = '';
+        document.body.style.overflow = "";
 
         panels.forEach((panel) => {
-          panel.classList.remove('is-active');
+          panel.classList.remove("is-active");
         });
 
-        if (activeTrigger && typeof activeTrigger.focus === 'function') {
+        if (restoreFocus && activeTrigger && typeof activeTrigger.focus === "function") {
           activeTrigger.focus();
         }
         activeTrigger = null;
       }
 
       cards.forEach((card) => {
-        const idx = Number(card.dataset.projectIndex || '0');
+        const idx = Number(card.dataset.projectIndex || "0");
 
-        card.addEventListener('click', (e) => {
-          e.preventDefault();
-          openModal(idx, card);
-        });
-
-        card.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
+        card.addEventListener(
+          "click",
+          (e) => {
             e.preventDefault();
+            e.stopPropagation();
             openModal(idx, card);
-          }
-        });
+          },
+          { signal }
+        );
+
+        card.addEventListener(
+          "keydown",
+          (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              e.stopPropagation();
+              openModal(idx, card);
+            }
+          },
+          { signal }
+        );
       });
 
-      closeBtn?.addEventListener('click', (e) => {
-        e.stopPropagation();
-        closeModal();
+      // Allow links inside the modal (project title & View Case Study button) to navigate cleanly
+      modal.querySelectorAll<HTMLAnchorElement>("a[href]").forEach((link) => {
+        link.addEventListener(
+          "click",
+          () => {
+            closeModal(false);
+          },
+          { signal }
+        );
       });
 
-      backdrop?.addEventListener('click', () => {
-        closeModal();
-      });
-
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal || (e.target as HTMLElement).classList.contains('project-modal__wrapper')) {
+      closeBtn?.addEventListener(
+        "click",
+        (e) => {
+          e.stopPropagation();
           closeModal();
-        }
-      });
+        },
+        { signal }
+      );
 
-      window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && (modal.open || modal.hasAttribute('open'))) {
+      backdrop?.addEventListener(
+        "click",
+        () => {
+          closeModal();
+        },
+        { signal }
+      );
+
+      modal.addEventListener(
+        "click",
+        (e) => {
+          if (e.target === modal || (e.target as HTMLElement).classList.contains("project-modal__wrapper")) {
+            closeModal();
+          }
+        },
+        { signal }
+      );
+
+      window.addEventListener(
+        "keydown",
+        (e) => {
+          if (e.key === "Escape" && (modal.open || modal.hasAttribute("open"))) {
+            e.preventDefault();
+            closeModal();
+          }
+        },
+        { signal }
+      );
+
+      modal.addEventListener(
+        "cancel",
+        (e) => {
           e.preventDefault();
           closeModal();
-        }
-      });
+        },
+        { signal }
+      );
 
-      modal.addEventListener('cancel', (e) => {
-        e.preventDefault();
-        closeModal();
-      });
+      ScrollTrigger.refresh();
     }
 
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initProjectModal);
-    } else {
-      initProjectModal();
-    }
+    document.addEventListener("astro:page-load", initWorkPage);
+    document.addEventListener("astro:before-swap", cleanupWorkPage);
   </script>
 
   <style>
@@ -1061,9 +1134,6 @@ import { stats, projects } from "../data/work/directoryData.js";
       font-size: 0.75rem;
       font-weight: 600;
       color: #94a3b8;
-      background: rgba(255, 255, 255, 0.06);
-      padding: 0.2rem 0.75rem;
-      border-radius: 999px;
       letter-spacing: 0.02em;
     }
 

@@ -192,7 +192,7 @@ const sanitizedContent = post?.content
                 </div>
               </div>
               <div class="post-footer__action">
-                <a href="/blog" class="btn btn--secondary btn--sm">
+                <a href="/blog/" class="btn btn--secondary btn--sm">
                   <span class="material-symbols-outlined" aria-hidden="true">menu_book</span>
                   <span>Explore More Guides</span>
                 </a>
@@ -315,17 +315,13 @@ const sanitizedContent = post?.content
     font-size: 0.78rem;
     font-weight: 700;
     color: var(--color-cyan-dark);
-    background: var(--color-cyan-soft);
-    padding: 0.38rem 0.95rem;
-    border-radius: 999px;
     text-decoration: none;
     margin-bottom: 1.25rem;
-    transition: all 0.2s ease;
+    transition: color 0.2s ease;
   }
 
   .post-header__tag:hover {
-    background: var(--color-cyan);
-    color: var(--color-light);
+    color: var(--color-primary);
   }
 
   .post-header__title {
@@ -475,9 +471,6 @@ const sanitizedContent = post?.content
     text-transform: uppercase;
     letter-spacing: 0.1em;
     color: var(--color-cyan-dark);
-    background: var(--color-cyan-soft);
-    padding: 0.3rem 0.75rem;
-    border-radius: 999px;
     margin-bottom: 0.85rem;
   }
 

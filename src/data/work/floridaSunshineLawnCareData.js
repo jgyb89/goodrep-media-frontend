@@ -9,7 +9,7 @@ export const metaData = {
 
 export const heroData = {
   breadcrumb: [
-    { label: "Our Work", href: "/work" },
+    { label: "Our Work", href: "/work/" },
     { label: "Florida Sunshine Lawn Care", current: true },
   ],
   kicker: "CASE STUDY // WEB DESIGN & LOCAL SEO",

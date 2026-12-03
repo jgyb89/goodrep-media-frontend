@@ -8,7 +8,7 @@ export const metaData = {
 
 export const heroData = {
   breadcrumb: [
-    { label: "Services", href: "/services" },
+    { label: "Services", href: "/services/" },
     { label: "Pay-Per-Click Marketing" },
   ],
   kicker: "PAY-PER-CLICK (PPC) MARKETING",
@@ -446,7 +446,7 @@ export const readyData = {
   },
   secondaryCta: {
     label: "View Our Work",
-    href: "/work",
+    href: "/work/",
   },
   art: {
     blob: {

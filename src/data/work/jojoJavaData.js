@@ -9,7 +9,7 @@ export const metaData = {
 
 export const heroData = {
   breadcrumb: [
-    { label: "Our Work", href: "/work" },
+    { label: "Our Work", href: "/work/" },
     { label: "Jojo Java", current: true },
   ],
   kicker: "CASE STUDY // ECOMMERCE & DIRECT-TO-CONSUMER",

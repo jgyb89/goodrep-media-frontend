@@ -378,11 +378,16 @@ const serviceHubSchema = {
 >
   <!-- SERVICES HERO -->
   <section class="services-hero">
+    <div class="container">
+      <nav class="services-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span class="services-breadcrumb__sep" aria-hidden="true">/</span>
+        <span aria-current="page">Services</span>
+      </nav>
+    </div>
+
     <div class="container services-hero__container">
       <div class="services-hero__content" data-reveal>
-        <span class="services-hero__kicker">
-          FULL-SERVICE DIGITAL MARKETING
-        </span>
         <h1 class="services-hero__title">
           Everything Your Small Business Needs To{" "}
           <span class="text-cyan">Scale Online</span>
@@ -617,15 +622,47 @@ const serviceHubSchema = {
       pointer-events: none;
     }
 
+    .services-breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--color-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .services-breadcrumb a {
+      color: var(--color-cyan-dark);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .services-breadcrumb a:hover {
+      color: var(--color-primary);
+    }
+
+    .services-breadcrumb__sep {
+      color: #cbd5e1;
+    }
+
+    .services-breadcrumb span[aria-current="page"] {
+      color: var(--color-dark);
+      font-weight: 600;
+    }
+
     .services-hero__container {
-      display: grid;
-      gap: 3rem;
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 2.5rem;
       align-items: center;
     }
 
     @media (min-width: 960px) {
       .services-hero__container {
+        display: grid;
         grid-template-columns: 6fr 5fr;
+        gap: 3rem;
       }
     }
 
@@ -779,7 +816,6 @@ const serviceHubSchema = {
       font-weight: 600;
       color: var(--color-dark);
       padding: 0.35rem 0.85rem;
-      border-radius: 999px;
       text-decoration: none;
       white-space: nowrap;
       transition: all 0.2s ease;

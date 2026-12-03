@@ -92,9 +92,6 @@ const {
       </ol>
     </nav>
 
-    <!-- Hero Kicker: styled matching ServiceHero kicker -->
-    {kicker && <span class="case-hero__kicker-top">{kicker}</span>}
-
     <!-- Main Title: styled matching ServiceHero title typography -->
     <h1 id="case-hero-title" class="case-hero__title">
       {title}
@@ -107,7 +104,6 @@ const {
         <div class="case-hero__split">
           <!-- The Story -->
           <div class="case-hero__story">
-            <h2 class="case-hero__kicker">{story.kicker}</h2>
             <p class="case-hero__text">{story.text}</p>
           </div>
 
@@ -116,7 +112,6 @@ const {
 
           <!-- The Work -->
           <div class="case-hero__work">
-            <h2 class="case-hero__kicker">{work.kicker}</h2>
             <ul class="case-hero__work-list">
               {work.items.map((item) => (
                 <li>
@@ -197,13 +192,15 @@ const {
   }
 
   .case-hero__breadcrumb .breadcrumb__list {
-    display: block;
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
     gap: 0.35rem;
     list-style: none;
-    border-radius: 999px;
     font-size: 0.82rem;
     font-weight: 600;
     margin: 0;
+    padding: 0;
   }
 
   .case-hero__breadcrumb .breadcrumb__link {
@@ -473,7 +470,7 @@ const {
         const mm = gsap.matchMedia(heroSection);
         mm.add("(prefers-reduced-motion: no-preference)", () => {
           const headerItems = heroSection.querySelectorAll(
-            ".case-hero__breadcrumb, .case-hero__kicker-top, .case-hero__title, .case-hero__story, .case-hero__work .case-hero__kicker",
+            ".case-hero__breadcrumb, .case-hero__title, .case-hero__story",
           );
           const workItems = heroSection.querySelectorAll(
             ".case-hero__work-list li",

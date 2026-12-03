@@ -63,6 +63,10 @@ export const LEGAL_LINKS = Object.freeze([
     label: "Privacy Policy",
     href: "/privacy-policy/",
   },
+  {
+    label: "Mobile Terms",
+    href: "/mobile-terms-and-conditions/",
+  },
 ]);
 
 export const COPYRIGHT_YEAR = 2026;

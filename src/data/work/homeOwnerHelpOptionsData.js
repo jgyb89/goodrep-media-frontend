@@ -9,7 +9,7 @@ export const metaData = {
 
 export const heroData = {
   breadcrumb: [
-    { label: "Our Work", href: "/work" },
+    { label: "Our Work", href: "/work/" },
     { label: "Home Owner Help Options", current: true },
   ],
   kicker: "CASE STUDY // HOMEOWNER ADVOCACY & WEB DESIGN",
