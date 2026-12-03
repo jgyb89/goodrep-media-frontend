@@ -5,9 +5,9 @@ import LeadForm from "../components/LeadForm.jsx";
 import { CONTACT_INFO, SITE_NAME } from "../config/site.js";
 
 const pageTitle =
-  "Contact Us | Good Rep Media - Grand Rapids Digital Marketing";
+  "Contact Us | Good Rep Media - Small Business Digital Marketing";
 const pageDescription =
-  "Get in touch with Good Rep Media. Connect with our in-house team in Grand Rapids, MI for web design, SEO, paid ads, and digital media. Call (616) 300-9868 or send us a message.";
+  "Get in touch with Good Rep Media. Connect with our in-house team for web design, SEO, paid ads, and digital media for small businesses nationwide. Call (616) 300-9868 or send us a message.";
 
 const pageSchema = {
   "@context": "https://schema.org",
@@ -17,21 +17,14 @@ const pageSchema = {
   name: pageTitle,
   description: pageDescription,
   mainEntity: {
-    "@type": "LocalBusiness",
-    "@id": "https://goodrep.media/#localbusiness",
+    "@type": "Organization",
+    "@id": "https://goodrep.media/#organization",
     name: "Good Rep Media",
     telephone: "+1-616-300-9868",
     email: "team@goodrep.media",
     url: "https://goodrep.media/",
     logo: "https://goodrep.media/grm-logos/GRM_Blue_Favicon.png",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "O-745 Lake Michigan Dr. NW",
-      addressLocality: "Grand Rapids",
-      addressRegion: "MI",
-      postalCode: "49534",
-      addressCountry: "US",
-    },
+    areaServed: "United States",
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
@@ -78,14 +71,13 @@ const contactChannels = [
     badge: "Instant Booking",
   },
   {
-    icon: "location_on",
-    label: "Studio Office",
-    value: "O-745 Lake Michigan Dr. NW",
-    subtext: "Grand Rapids, MI 49534",
-    href: "https://maps.google.com/?q=O-745+Lake+Michigan+Dr+NW,+Grand+Rapids,+MI+49534",
-    actionText: "Get Directions",
-    badge: "Michigan Studio",
-    external: true,
+    icon: "public",
+    label: "Service Area",
+    value: "Serving Clients Nationwide",
+    subtext: "Supporting small businesses across the United States",
+    href: "/chat/",
+    actionText: "Schedule a Video Call",
+    badge: "United States",
   },
 ];
 
@@ -101,7 +93,7 @@ const processSteps = [
     step: "02",
     tag: "DISCOVERY",
     title: "1-on-1 Discussion",
-    desc: "We discuss your revenue bottlenecks and realistic growth opportunities—either over a phone call, Google Meet, or in-person coffee.",
+    desc: "We discuss your revenue bottlenecks and realistic growth opportunities—over a phone call or Google Meet video session.",
     icon: "forum",
   },
   {
@@ -116,15 +108,15 @@ const processSteps = [
 const faqs = [
   {
     q: "How fast will someone respond to my message?",
-    a: "We respond to all inquiries within 24 business hours (frequently within 2 to 4 hours during normal business days). Your message goes straight to our core team in Grand Rapids, never an overseas call center.",
+    a: "We respond to all inquiries within 24 business hours (frequently within 2 to 4 hours during normal business days). Your message goes straight to our in-house core team, never an overseas call center.",
   },
   {
-    q: "Can we meet in person in Grand Rapids?",
-    a: "Yes! We love meeting local Michigan business owners in person. Our studio is located at O-745 Lake Michigan Dr. NW in Grand Rapids. Let us know in your message and we'll gladly host you or meet you at your favorite local spot.",
+    q: "How do we meet and collaborate?",
+    a: "We meet via Google Meet, Zoom, or phone—whatever works best for your schedule. You'll work directly with your dedicated in-house strategists with regular check-ins and live reporting dashboards.",
   },
   {
-    q: "Do you work with businesses outside of Michigan?",
-    a: "Absolutely! While 100% of our team is based in Grand Rapids, we manage high-performing digital marketing and web design campaigns for clients across the country.",
+    q: "Where are your clients located?",
+    a: "We partner with small businesses across the entire United States. Whether you serve a single local community or customers nationwide, we build digital marketing and web design campaigns tailored to your market.",
   },
   {
     q: "Do you lock clients into long-term retainers?",
@@ -148,15 +140,17 @@ const faqs = [
     <div class="container contact-hero__container">
       <nav class="contact-breadcrumb" aria-label="Breadcrumb">
         <a href="/">Home</a>
-        <span class="contact-breadcrumb__sep" aria-hidden="true">/</span>
+        <span class="contact-breadcrumb__sep" aria-hidden="true">
+          /
+        </span>
         <span aria-current="page">Contact</span>
       </nav>
 
       <div class="contact-eyebrow">
         <span class="contact-eyebrow__pulse" aria-hidden="true"></span>
-        <span class="contact-eyebrow__text"
-          >Direct Line to Grand Rapids In-House Team</span
-        >
+        <span class="contact-eyebrow__text">
+          Direct Line to Our In-House Team
+        </span>
       </div>
 
       <h1 class="contact-hero__title">
@@ -188,56 +182,54 @@ const faqs = [
 
           <!-- Direct Communication Channels Cards -->
           <div class="contact-channels-grid">
-            {
-              contactChannels.map((channel) => (
-                <a
-                  href={channel.href}
-                  class="contact-channel-card"
-                  target={channel.external ? "_blank" : undefined}
-                  rel={channel.external ? "noopener noreferrer" : undefined}
-                >
-                  <div class="contact-channel-card__header">
-                    <div class="contact-channel-card__icon-box">
-                      <span
-                        class="material-symbols-outlined contact-channel-card__icon"
-                        aria-hidden="true"
-                      >
-                        {channel.icon}
-                      </span>
-                    </div>
-                    {channel.badge && (
-                      <span class="contact-channel-card__badge">
-                        {channel.badge}
-                      </span>
-                    )}
-                  </div>
-
-                  <div class="contact-channel-card__body">
-                    <span class="contact-channel-card__label">
-                      {channel.label}
-                    </span>
-                    <strong class="contact-channel-card__value">
-                      {channel.value}
-                    </strong>
-                    <span class="contact-channel-card__sub">
-                      {channel.subtext}
-                    </span>
-                  </div>
-
-                  <div class="contact-channel-card__footer">
-                    <span class="contact-channel-card__action">
-                      {channel.actionText}
-                    </span>
+            {contactChannels.map((channel) => (
+              <a
+                href={channel.href}
+                class="contact-channel-card"
+                target={channel.external ? "_blank" : undefined}
+                rel={channel.external ? "noopener noreferrer" : undefined}
+              >
+                <div class="contact-channel-card__header">
+                  <div class="contact-channel-card__icon-box">
                     <span
-                      class="material-symbols-outlined contact-channel-card__arrow"
+                      class="material-symbols-outlined contact-channel-card__icon"
                       aria-hidden="true"
                     >
-                      arrow_forward
+                      {channel.icon}
                     </span>
                   </div>
-                </a>
-              ))
-            }
+                  {channel.badge && (
+                    <span class="contact-channel-card__badge">
+                      {channel.badge}
+                    </span>
+                  )}
+                </div>
+
+                <div class="contact-channel-card__body">
+                  <span class="contact-channel-card__label">
+                    {channel.label}
+                  </span>
+                  <strong class="contact-channel-card__value">
+                    {channel.value}
+                  </strong>
+                  <span class="contact-channel-card__sub">
+                    {channel.subtext}
+                  </span>
+                </div>
+
+                <div class="contact-channel-card__footer">
+                  <span class="contact-channel-card__action">
+                    {channel.actionText}
+                  </span>
+                  <span
+                    class="material-symbols-outlined contact-channel-card__arrow"
+                    aria-hidden="true"
+                  >
+                    arrow_forward
+                  </span>
+                </div>
+              </a>
+            ))}
           </div>
 
           <!-- VISUAL ART STAGE (Strict Anti-Clutter Limit: 1 blob + 1 center + 2 corner accents) -->
@@ -342,26 +334,24 @@ const faqs = [
       </header>
 
       <div class="contact-process__grid">
-        {
-          processSteps.map((step) => (
-            <div class="contact-step-card">
-              <div class="contact-step-card__top">
-                <span class="contact-step-card__num">{step.step}</span>
-                <span class="contact-step-card__tag">{step.tag}</span>
-              </div>
-              <div class="contact-step-card__icon-box">
-                <span
-                  class="material-symbols-outlined contact-step-card__icon"
-                  aria-hidden="true"
-                >
-                  {step.icon}
-                </span>
-              </div>
-              <h3 class="contact-step-card__title">{step.title}</h3>
-              <p class="contact-step-card__desc">{step.desc}</p>
+        {processSteps.map((step) => (
+          <div class="contact-step-card">
+            <div class="contact-step-card__top">
+              <span class="contact-step-card__num">{step.step}</span>
+              <span class="contact-step-card__tag">{step.tag}</span>
             </div>
-          ))
-        }
+            <div class="contact-step-card__icon-box">
+              <span
+                class="material-symbols-outlined contact-step-card__icon"
+                aria-hidden="true"
+              >
+                {step.icon}
+              </span>
+            </div>
+            <h3 class="contact-step-card__title">{step.title}</h3>
+            <p class="contact-step-card__desc">{step.desc}</p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
@@ -379,22 +369,20 @@ const faqs = [
       </header>
 
       <div class="contact-faq__grid">
-        {
-          faqs.map((faq) => (
-            <div class="contact-faq-card">
-              <div class="contact-faq-card__q-wrap">
-                <span
-                  class="material-symbols-outlined contact-faq-card__q-icon"
-                  aria-hidden="true"
-                >
-                  help_outline
-                </span>
-                <h3 class="contact-faq-card__question">{faq.q}</h3>
-              </div>
-              <p class="contact-faq-card__answer">{faq.a}</p>
+        {faqs.map((faq) => (
+          <div class="contact-faq-card">
+            <div class="contact-faq-card__q-wrap">
+              <span
+                class="material-symbols-outlined contact-faq-card__q-icon"
+                aria-hidden="true"
+              >
+                help_outline
+              </span>
+              <h3 class="contact-faq-card__question">{faq.q}</h3>
             </div>
-          ))
-        }
+            <p class="contact-faq-card__answer">{faq.a}</p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
@@ -477,9 +465,6 @@ const faqs = [
     align-items: center;
     gap: 0.5rem;
     padding: 0.35rem 0.95rem;
-    background: #ecfdf5;
-    border: 1px solid #a7f3d0;
-    border-radius: 999px;
     font-family: var(--font-heading);
     font-size: 0.78rem;
     font-weight: 700;
@@ -801,8 +786,6 @@ const faqs = [
     align-items: center;
     gap: 0.4rem;
     padding: 0.3rem 0.8rem;
-    border-radius: 999px;
-    background: var(--color-cyan-soft, #e3f7fa);
     color: var(--color-cyan-dark, #0fa3b6);
     font-family: var(--font-heading);
     font-size: 0.76rem;

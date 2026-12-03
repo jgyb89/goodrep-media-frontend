@@ -57,12 +57,12 @@ export const startsData = {
     "Only 16% of local customer searches are for a particular business.",
   body: [
     "Customers are searching for the services they need, not specific businesses. Only 16% of local customer searches are for a particular business. Don’t lose revenue waiting for that 16%—optimize your listing to be found by the remaining 84%.",
-    "<strong>Trust Comes First:</strong> Local SEO is all about trust. You have to know what “trust signals” directories like Google are looking for. When you pair that with business-specific terms like “auto repair near me” or “flower shop grand rapids”, you have the foundation of local SEO.",
+    "<strong>Trust Comes First:</strong> Local SEO is all about trust. You have to know what “trust signals” directories like Google are looking for. When you pair that with business-specific terms like “auto repair near me” or “flower shop in [your city]”, you have the foundation of local SEO.",
   ],
   callout: {
     percent: 72,
     title: "WHY LOCAL VISIBILITY MATTERS",
-    text: "People who use local search terms on Google– phrases like “near me” or “Grand Rapids”– are some of the most active buyers across the entire internet. According to HubSpot, <strong>72% of consumers</strong> conducting local searches interacted with a local business within five miles.",
+    text: "People who use local search terms on Google– phrases like “near me” or “[service] in [city]”– are some of the most active buyers across the entire internet. According to HubSpot, <strong>72% of consumers</strong> conducting local searches interacted with a local business within five miles.",
   },
   media: {
     blob: {
@@ -576,9 +576,9 @@ export const faqData = {
   title: "Local SEO Questions & Pricing",
   items: [
     {
-      question: "How much do Local SEO services cost in Grand Rapids?",
+      question: "How much do Local SEO services cost?",
       answer:
-        "Local SEO services in Grand Rapids typically start at $750 to $1,500 per month for small businesses targeting local service areas. Comprehensive multi-location campaigns and competitive regional markets start at $2,000 to $3,500+ per month. We provide transparent monthly retainers with detailed reporting and zero long-term lock-in contracts.",
+        "Local SEO services typically start at $750 to $1,500 per month for small businesses targeting local service areas. Comprehensive multi-location campaigns and competitive regional markets start at $2,000 to $3,500+ per month. We provide transparent monthly retainers with detailed reporting and zero long-term lock-in contracts.",
     },
     {
       question: "How long does it take to see results from Local SEO?",

@@ -64,33 +64,31 @@ const {
     <!-- Breadcrumb: styled matching ServiceHero pill styling with dark theme support -->
     <nav class="breadcrumb case-hero__breadcrumb" aria-label="Breadcrumb">
       <ol class="breadcrumb__list">
-        {
-          breadcrumb.map((item, idx) => (
-            <>
-              {idx > 0 && (
-                <li class="breadcrumb__sep" aria-hidden="true">
-                  <span class="material-symbols-outlined">chevron_right</span>
-                </li>
-              )}
-              <li
-                class="breadcrumb__item"
-                aria-current={
-                  item.current || idx === breadcrumb.length - 1
-                    ? "page"
-                    : undefined
-                }
-              >
-                {item.href && !item.current ? (
-                  <a href={item.href} class="breadcrumb__link">
-                    {item.label}
-                  </a>
-                ) : (
-                  item.label
-                )}
+        {breadcrumb.map((item, idx) => (
+          <>
+            {idx > 0 && (
+              <li class="breadcrumb__sep" aria-hidden="true">
+                <span class="material-symbols-outlined">chevron_right</span>
               </li>
-            </>
-          ))
-        }
+            )}
+            <li
+              class="breadcrumb__item"
+              aria-current={
+                item.current || idx === breadcrumb.length - 1
+                  ? "page"
+                  : undefined
+              }
+            >
+              {item.href && !item.current ? (
+                <a href={item.href} class="breadcrumb__link">
+                  {item.label}
+                </a>
+              ) : (
+                item.label
+              )}
+            </li>
+          </>
+        ))}
       </ol>
     </nav>
 
@@ -120,13 +118,11 @@ const {
           <div class="case-hero__work">
             <h2 class="case-hero__kicker">{work.kicker}</h2>
             <ul class="case-hero__work-list">
-              {
-                work.items.map((item) => (
-                  <li>
-                    <span>{item}</span>
-                  </li>
-                ))
-              }
+              {work.items.map((item) => (
+                <li>
+                  <span>{item}</span>
+                </li>
+              ))}
             </ul>
           </div>
         </div>
@@ -146,22 +142,18 @@ const {
           />
         </div>
 
-        {
-          cta && (
-            <div class="case-hero__cta-wrap">
-              <a
-                href={cta.href}
-                target={cta.target}
-                rel={
-                  cta.target === "_blank" ? "noopener noreferrer" : undefined
-                }
-                class="case-hero__cta-btn"
-              >
-                {cta.label}
-              </a>
-            </div>
-          )
-        }
+        {cta && (
+          <div class="case-hero__cta-wrap">
+            <a
+              href={cta.href}
+              target={cta.target}
+              rel={cta.target === "_blank" ? "noopener noreferrer" : undefined}
+              class="case-hero__cta-btn"
+            >
+              {cta.label}
+            </a>
+          </div>
+        )}
       </div>
     </div>
   </div>
@@ -205,20 +197,13 @@ const {
   }
 
   .case-hero__breadcrumb .breadcrumb__list {
-    display: inline-flex;
-    align-items: center;
+    display: block;
     gap: 0.35rem;
     list-style: none;
-    margin: 0;
-    padding: 0.35rem 0.95rem;
-    background: rgba(15, 23, 42, 0.7);
-    border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 999px;
     font-size: 0.82rem;
     font-weight: 600;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    margin: 0;
   }
 
   .case-hero__breadcrumb .breadcrumb__link {

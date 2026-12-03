@@ -78,31 +78,29 @@ const {
     <div class="service-hero__content">
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <ol class="breadcrumb__list">
-          {
-            breadcrumb.map((item, idx) => (
-              <>
-                {idx > 0 && (
-                  <li class="breadcrumb__sep" aria-hidden="true">
-                    <span class="material-symbols-outlined">chevron_right</span>
-                  </li>
-                )}
-                <li
-                  class="breadcrumb__item"
-                  aria-current={
-                    idx === breadcrumb.length - 1 ? "page" : undefined
-                  }
-                >
-                  {item.href ? (
-                    <a href={item.href} class="breadcrumb__link">
-                      {item.label}
-                    </a>
-                  ) : (
-                    item.label
-                  )}
+          {breadcrumb.map((item, idx) => (
+            <>
+              {idx > 0 && (
+                <li class="breadcrumb__sep" aria-hidden="true">
+                  <span class="material-symbols-outlined">chevron_right</span>
                 </li>
-              </>
-            ))
-          }
+              )}
+              <li
+                class="breadcrumb__item"
+                aria-current={
+                  idx === breadcrumb.length - 1 ? "page" : undefined
+                }
+              >
+                {item.href ? (
+                  <a href={item.href} class="breadcrumb__link">
+                    {item.label}
+                  </a>
+                ) : (
+                  item.label
+                )}
+              </li>
+            </>
+          ))}
         </ol>
       </nav>
 
@@ -112,83 +110,79 @@ const {
         <span class="service-hero__title-top">{titleTop}</span>
       </h1>
       <!-- Move the rotating phrases outside the H1 and hide them from crawlers -->
-      <div class="service-hero__rotator hero-rotator" id={rotatorId} aria-hidden="true">
-        {
-          rotatorWords.map((word, idx) => (
-            <span
-              class="service-hero__word rotating-text"
-              data-hero-word
-              aria-hidden={idx === 0 ? "false" : "true"}
-            >
-              {word}
-            </span>
-          ))
-        }
+      <div
+        class="service-hero__rotator hero-rotator"
+        id={rotatorId}
+        aria-hidden="true"
+      >
+        {rotatorWords.map((word, idx) => (
+          <span
+            class="service-hero__word rotating-text"
+            data-hero-word
+            aria-hidden={idx === 0 ? "false" : "true"}
+          >
+            {word}
+          </span>
+        ))}
       </div>
 
       <p class="service-hero__lead" set:html={lead} />
 
       <div class="service-hero__checklist-card hero__checklist-card">
         <ul class="checklist service-hero__checklist" data-checklist>
-          {highlights.map((item) => <li>{item}</li>)}
+          {highlights.map((item) => (
+            <li>{item}</li>
+          ))}
         </ul>
       </div>
 
       <div class="service-hero__actions">
-        {
-          primaryCta && (
-            <a href={primaryCta.href} class="btn btn--primary">
-              {primaryCta.label}
-            </a>
-          )
-        }
-        {
-          secondaryCta && (
-            <button type="button" class="btn btn--outline" data-open-modal>
-              {secondaryCta.label}
-            </button>
-          )
-        }
+        {primaryCta && (
+          <a href={primaryCta.href} class="btn btn--primary">
+            {primaryCta.label}
+          </a>
+        )}
+        {secondaryCta && (
+          <button type="button" class="btn btn--outline" data-open-modal>
+            {secondaryCta.label}
+          </button>
+        )}
       </div>
     </div>
 
     <!-- Multi-layered isometric hero composition -->
     <div class="service-hero__graphic" aria-hidden="true">
       <div class="hero-stage" id="hero-parallax-stage">
-        {
-          stage.main && (
-            <img
-              class:list={["hero-stage__main", stage.main.className]}
-              data-hero-depth={stage.main.depth ?? -18}
-              src={stage.main.src}
-              alt={stage.main.alt}
-              width={stage.main.width ?? 746}
-              height={stage.main.height ?? 780}
-              style={stage.main.style}
-              fetchpriority="high"
-              decoding="async"
-            />
-          )
-        }
-        {
-          stage.floats?.map((f) => (
-            <img
-              class:list={[
-                "hero-stage__float",
-                f.placement && `hero-stage__float--${f.placement}`,
-                f.className,
-              ]}
-              data-float={f.noFloat ? undefined : ""}
-              data-hero-depth={f.depth ?? -30}
-              src={f.src}
-              alt={f.alt ?? ""}
-              width={f.width ?? 746}
-              height={f.height ?? 780}
-              style={f.style}
-              decoding="async"
-            />
-          ))
-        }
+        {stage.main && (
+          <img
+            class:list={["hero-stage__main", stage.main.className]}
+            data-hero-depth={stage.main.depth ?? -18}
+            src={stage.main.src}
+            alt={stage.main.alt}
+            width={stage.main.width ?? 746}
+            height={stage.main.height ?? 780}
+            style={stage.main.style}
+            fetchpriority="high"
+            decoding="async"
+          />
+        )}
+        {stage.floats?.map((f) => (
+          <img
+            class:list={[
+              "hero-stage__float",
+              f.placement && `hero-stage__float--${f.placement}`,
+              f.className,
+            ]}
+            data-float={f.noFloat ? undefined : ""}
+            data-hero-depth={f.depth ?? -30}
+            src={f.src}
+            alt={f.alt ?? ""}
+            width={f.width ?? 746}
+            height={f.height ?? 780}
+            style={f.style}
+            decoding="async"
+          />
+        ))}
       </div>
     </div>
   </div>
@@ -197,28 +191,24 @@ const {
   <div class="marquee">
     <div class="marquee__track">
       <div class="marquee__content">
-        {
-          marqueeItems.map((item) => (
-            <div class="marquee__item">
-              <span class="material-symbols-outlined" aria-hidden="true">
-                {item.icon}
-              </span>
-              {item.label}
-            </div>
-          ))
-        }
+        {marqueeItems.map((item) => (
+          <div class="marquee__item">
+            <span class="material-symbols-outlined" aria-hidden="true">
+              {item.icon}
+            </span>
+            {item.label}
+          </div>
+        ))}
       </div>
       <div class="marquee__content" aria-hidden="true">
-        {
-          marqueeItems.map((item) => (
-            <div class="marquee__item">
-              <span class="material-symbols-outlined" aria-hidden="true">
-                {item.icon}
-              </span>
-              {item.label}
-            </div>
-          ))
-        }
+        {marqueeItems.map((item) => (
+          <div class="marquee__item">
+            <span class="material-symbols-outlined" aria-hidden="true">
+              {item.icon}
+            </span>
+            {item.label}
+          </div>
+        ))}
       </div>
     </div>
   </div>
@@ -234,7 +224,8 @@ const {
   let serviceHeroCtx: gsap.Context | null = null;
 
   function initServiceHeroes() {
-    const heroSections = document.querySelectorAll<HTMLElement>(".service-hero");
+    const heroSections =
+      document.querySelectorAll<HTMLElement>(".service-hero");
     if (!heroSections.length) return;
 
     if (serviceHeroCtx) {
@@ -243,177 +234,182 @@ const {
 
     serviceHeroCtx = gsap.context(() => {
       heroSections.forEach((root) => {
-        const wordEls = gsap.utils.toArray<HTMLElement>("[data-hero-word]", root);
+        const wordEls = gsap.utils.toArray<HTMLElement>(
+          "[data-hero-word]",
+          root,
+        );
         const mm = gsap.matchMedia(root);
 
         mm.add("(prefers-reduced-motion: no-preference)", () => {
           // 1. 3D Headline Rotator in Hero
-      if (wordEls.length > 1) {
-        const hidden = { yPercent: 60, rotationX: -80, autoAlpha: 0 };
-        const shown = { yPercent: 0, rotationX: 0, autoAlpha: 1 };
+          if (wordEls.length > 1) {
+            const hidden = { yPercent: 60, rotationX: -80, autoAlpha: 0 };
+            const shown = { yPercent: 0, rotationX: 0, autoAlpha: 1 };
 
-        gsap.set(wordEls, {
-          transformPerspective: 650,
-          transformOrigin: "50% 100%",
-          force3D: true,
-        });
-        gsap.set(wordEls[0], shown);
-        gsap.set(wordEls.slice(1), hidden);
+            gsap.set(wordEls, {
+              transformPerspective: 650,
+              transformOrigin: "50% 100%",
+              force3D: true,
+            });
+            gsap.set(wordEls[0], shown);
+            gsap.set(wordEls.slice(1), hidden);
 
-        const setActive = (active: number) =>
-          wordEls.forEach((el, idx) =>
-            el.setAttribute("aria-hidden", String(idx !== active)),
-          );
+            const setActive = (active: number) =>
+              wordEls.forEach((el, idx) =>
+                el.setAttribute("aria-hidden", String(idx !== active)),
+              );
 
-        const flipTl = gsap.timeline({ repeat: -1 });
+            const flipTl = gsap.timeline({ repeat: -1 });
 
-        wordEls.forEach((current, index) => {
-          const nextIndex = (index + 1) % wordEls.length;
-          const next = wordEls[nextIndex];
+            wordEls.forEach((current, index) => {
+              const nextIndex = (index + 1) % wordEls.length;
+              const next = wordEls[nextIndex];
 
-          flipTl.to(
-            current,
-            { ...hidden, duration: 0.5, ease: "power2.in" },
-            "+=2.3",
-          );
+              flipTl.to(
+                current,
+                { ...hidden, duration: 0.5, ease: "power2.in" },
+                "+=2.3",
+              );
 
-          flipTl.fromTo(
-            next,
-            hidden,
+              flipTl.fromTo(
+                next,
+                hidden,
+                {
+                  ...shown,
+                  duration: 0.6,
+                  ease: "power3.out",
+                  immediateRender: false,
+                  onStart: () => setActive(nextIndex),
+                },
+                "<0.25",
+              );
+            });
+          }
+
+          // 2. Infinite Marquee Animation (pauses on hover)
+          const marqueeContents = root.querySelectorAll(".marquee__content");
+          if (marqueeContents.length) {
+            const marqueeTween = gsap.to(marqueeContents, {
+              xPercent: -100,
+              repeat: -1,
+              duration: 34,
+              ease: "linear",
+            });
+            const marquee = root.querySelector(".marquee");
+            marquee?.addEventListener("mouseenter", () => marqueeTween.pause());
+            marquee?.addEventListener("mouseleave", () => marqueeTween.play());
+          }
+
+          // 3. Hero Entrance Stagger
+          gsap.fromTo(
+            root.querySelectorAll(
+              ".breadcrumb, .service-hero__kicker, .service-hero__title, .service-hero__rotator, .service-hero__lead, .service-hero__checklist-card, .service-hero__actions",
+            ),
+            { y: 28, opacity: 0 },
             {
-              ...shown,
-              duration: 0.6,
+              y: 0,
+              opacity: 1,
+              duration: 0.8,
+              stagger: 0.12,
               ease: "power3.out",
-              immediateRender: false,
-              onStart: () => setActive(nextIndex),
+              delay: 0.15,
+              clearProps: "transform,opacity",
             },
-            "<0.25",
           );
-        });
-      }
 
-      // 2. Infinite Marquee Animation (pauses on hover)
-      const marqueeContents = root.querySelectorAll(".marquee__content");
-      if (marqueeContents.length) {
-        const marqueeTween = gsap.to(marqueeContents, {
-          xPercent: -100,
-          repeat: -1,
-          duration: 34,
-          ease: "linear",
-        });
-        const marquee = root.querySelector(".marquee");
-        marquee?.addEventListener("mouseenter", () => marqueeTween.pause());
-        marquee?.addEventListener("mouseleave", () => marqueeTween.play());
-      }
+          const heroBlob = root.querySelector(".hero-stage__blob");
+          if (heroBlob) {
+            gsap.fromTo(
+              heroBlob,
+              { scale: 0.82, opacity: 0 },
+              {
+                scale: 1,
+                opacity: 1,
+                duration: 1.1,
+                ease: "power3.out",
+                delay: 0.15,
+                clearProps: "transform,opacity",
+              },
+            );
+          }
 
-      // 3. Hero Entrance Stagger
-      gsap.fromTo(
-        root.querySelectorAll(
-          ".breadcrumb, .service-hero__kicker, .service-hero__title, .service-hero__rotator, .service-hero__lead, .service-hero__checklist-card, .service-hero__actions",
-        ),
-        { y: 28, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.8,
-          stagger: 0.12,
-          ease: "power3.out",
-          delay: 0.15,
-          clearProps: "transform,opacity",
-        },
-      );
+          const heroMain = root.querySelector(".hero-stage__main");
+          if (heroMain) {
+            gsap.fromTo(
+              heroMain,
+              { y: 36, scale: 0.92, opacity: 0 },
+              {
+                y: 0,
+                scale: 1,
+                opacity: 1,
+                duration: 0.95,
+                ease: "power3.out",
+                delay: 0.3,
+                clearProps: "transform,opacity",
+              },
+            );
+          }
 
-      const heroBlob = root.querySelector(".hero-stage__blob");
-      if (heroBlob) {
-        gsap.fromTo(
-          heroBlob,
-          { scale: 0.82, opacity: 0 },
-          {
-            scale: 1,
-            opacity: 1,
-            duration: 1.1,
-            ease: "power3.out",
-            delay: 0.15,
-            clearProps: "transform,opacity",
-          },
-        );
-      }
+          const heroFloats = root.querySelectorAll(".hero-stage__float");
+          if (heroFloats.length) {
+            gsap.fromTo(
+              heroFloats,
+              { scale: 0, opacity: 0 },
+              {
+                scale: 1,
+                opacity: 1,
+                duration: 0.75,
+                stagger: 0.12,
+                ease: "back.out(2)",
+                delay: 0.55,
+                clearProps: "transform,opacity",
+              },
+            );
+          }
 
-      const heroMain = root.querySelector(".hero-stage__main");
-      if (heroMain) {
-        gsap.fromTo(
-          heroMain,
-          { y: 36, scale: 0.92, opacity: 0 },
-          {
-            y: 0,
-            scale: 1,
-            opacity: 1,
-            duration: 0.95,
-            ease: "power3.out",
-            delay: 0.3,
-            clearProps: "transform,opacity",
-          },
-        );
-      }
+          // Pointer Parallax
+          const heroDepthLayers = gsap.utils.toArray<HTMLElement>(
+            "[data-hero-depth]",
+            root,
+          );
+          if (heroDepthLayers.length) {
+            attachPointerParallax(root);
+          }
 
-      const heroFloats = root.querySelectorAll(".hero-stage__float");
-      if (heroFloats.length) {
-        gsap.fromTo(
-          heroFloats,
-          { scale: 0, opacity: 0 },
-          {
-            scale: 1,
-            opacity: 1,
-            duration: 0.75,
-            stagger: 0.12,
-            ease: "back.out(2)",
-            delay: 0.55,
-            clearProps: "transform,opacity",
-          },
-        );
-      }
+          // Continuous float animation (animates yPercent so it never conflicts with pointer parallax y)
+          root
+            .querySelectorAll<HTMLElement>("[data-float]")
+            .forEach((el, i) => {
+              gsap.to(el, {
+                yPercent: -10,
+                rotation: i % 2 ? 3 : -3,
+                duration: 2.2 + (i % 3) * 0.4,
+                ease: "sine.inOut",
+                yoyo: true,
+                repeat: -1,
+                delay: (i % 3) * 0.15,
+              });
+            });
 
-      // Pointer Parallax
-      const heroDepthLayers = gsap.utils.toArray<HTMLElement>(
-        "[data-hero-depth]",
-        root,
-      );
-      if (heroDepthLayers.length) {
-        attachPointerParallax(root);
-      }
-
-      // Continuous float animation (animates yPercent so it never conflicts with pointer parallax y)
-      root.querySelectorAll<HTMLElement>("[data-float]").forEach((el, i) => {
-        gsap.to(el, {
-          yPercent: -10,
-          rotation: i % 2 ? 3 : -3,
-          duration: 2.2 + (i % 3) * 0.4,
-          ease: "sine.inOut",
-          yoyo: true,
-          repeat: -1,
-          delay: (i % 3) * 0.15,
-        });
-      });
-
-      // Checklist Items Fade in One After Another on Load
-      const checklistItems = root.querySelectorAll(
-        ".service-hero__checklist-card li, .hero__checklist-card li, [data-checklist] li",
-      );
-      if (checklistItems.length) {
-        gsap.fromTo(
-          checklistItems,
-          { y: 16, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.5,
-            stagger: 0.1,
-            ease: "power2.out",
-            delay: 0.5,
-            clearProps: "transform,opacity",
-          },
-        );
-      }
+          // Checklist Items Fade in One After Another on Load
+          const checklistItems = root.querySelectorAll(
+            ".service-hero__checklist-card li, .hero__checklist-card li, [data-checklist] li",
+          );
+          if (checklistItems.length) {
+            gsap.fromTo(
+              checklistItems,
+              { y: 16, opacity: 0 },
+              {
+                y: 0,
+                opacity: 1,
+                duration: 0.5,
+                stagger: 0.1,
+                ease: "power2.out",
+                delay: 0.5,
+                clearProps: "transform,opacity",
+              },
+            );
+          }
         });
       });
     });
@@ -478,17 +474,12 @@ const {
 
   .breadcrumb__list {
     display: inline-flex;
-    align-items: center;
     gap: 0.35rem;
     list-style: none;
     margin: 0;
-    padding: 0.35rem 0.95rem;
-    background: var(--color-light);
-    border: 1px solid var(--color-border);
     border-radius: 999px;
     font-size: 0.82rem;
     font-weight: 600;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
   }
 
   .breadcrumb__link {

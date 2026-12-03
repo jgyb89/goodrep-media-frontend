@@ -30,8 +30,8 @@ try {
 ---
 
 <MainLayout
-  title="Small Business Marketing Agency in Grand Rapids, MI | Good Rep Media"
-  description="Good Rep Media is a Grand Rapids digital marketing agency specializing in local SEO, custom web design, and high-intent Google Ads to help small businesses grow."
+  title="Small Business Marketing Agency | Good Rep Media"
+  description="Good Rep Media is a digital marketing agency specializing in local SEO, custom web design, and high-intent Google Ads to help small businesses grow nationwide."
 >
   <!-- HERO SECTION -->
   <section class="hero">
@@ -42,26 +42,24 @@ try {
           <h1 class="hero__title">
             <span class="hero__title-cyan">Your Small Business Needs</span>
             <span class="hero__rotator" id="hero-rotator">
-              {
-                heroSlides.map((slide, index) => (
-                  <span
-                    class="hero__word hero__title-red"
-                    data-hero-word
-                    aria-hidden={index === 0 ? "false" : "true"}
-                  >
-                    {slide.word}
-                  </span>
-                ))
-              }
+              {heroSlides.map((slide, index) => (
+                <span
+                  class="hero__word hero__title-red"
+                  data-hero-word
+                  aria-hidden={index === 0 ? "false" : "true"}
+                >
+                  {slide.word}
+                </span>
+              ))}
             </span>
           </h1>
         </div>
 
         <div class="hero__actions">
           <!-- Button 1: Book Call -->
-          <a href="#consultation" class="btn btn--primary hero__btn"
-            >Book Free 30 Minute Call</a
-          >
+          <a href="#consultation" class="btn btn--primary hero__btn">
+            Book Free 30 Minute Call
+          </a>
 
           <!-- Button 2: Modal Trigger (We will wire this to a dialog next) -->
           <button
@@ -75,14 +73,16 @@ try {
 
         <ul class="hero__trust">
           <li>
-            <span class="material-symbols-outlined" aria-hidden="true"
-              >check_circle</span
-            > Free 1-on-1 strategy call
+            <span class="material-symbols-outlined" aria-hidden="true">
+              check_circle
+            </span>{" "}
+            Free 1-on-1 strategy call
           </li>
           <li>
-            <span class="material-symbols-outlined" aria-hidden="true"
-              >location_on</span
-            > Based in Grand Rapids, MI
+            <span class="material-symbols-outlined" aria-hidden="true">
+              public
+            </span>{" "}
+            Serving small businesses nationwide
           </li>
         </ul>
       </div>
@@ -97,34 +97,32 @@ try {
             width="869"
             height="663"
           />
-          {
-            heroSlides.map((slide, index) => (
-              <div class="hero-art__scene" data-hero-scene={index}>
+          {heroSlides.map((slide, index) => (
+            <div class="hero-art__scene" data-hero-scene={index}>
+              <img
+                class="hero-art__main"
+                src={slide.main.src}
+                alt=""
+                width={slide.main.w}
+                height={slide.main.h}
+                fetchpriority={index === 0 ? "high" : "low"}
+              />
+              {slide.floats.map((f) => (
                 <img
-                  class="hero-art__main"
-                  src={slide.main.src}
+                  class:list={[
+                    "hero-art__float",
+                    f.placement && `hero-art__float--${f.placement}`,
+                  ]}
+                  data-float
+                  src={f.src}
                   alt=""
-                  width={slide.main.w}
-                  height={slide.main.h}
-                  fetchpriority={index === 0 ? "high" : "low"}
+                  width={f.w}
+                  height={f.h}
+                  fetchpriority={index === 0 ? undefined : "low"}
                 />
-                {slide.floats.map((f) => (
-                  <img
-                    class:list={[
-                      "hero-art__float",
-                      f.placement && `hero-art__float--${f.placement}`,
-                    ]}
-                    data-float
-                    src={f.src}
-                    alt=""
-                    width={f.w}
-                    height={f.h}
-                    fetchpriority={index === 0 ? undefined : "low"}
-                  />
-                ))}
-              </div>
-            ))
-          }
+              ))}
+            </div>
+          ))}
         </div>
       </div>
     </div>
@@ -135,31 +133,34 @@ try {
         <!-- List 1 -->
         <div class="marquee__content">
           <div class="marquee__item">
-            <span class="material-symbols-outlined">troubleshoot</span> Local/Technical
-            SEO
+            <span class="material-symbols-outlined">troubleshoot</span>{" "}
+            Local/Technical SEO
           </div>
           <div class="marquee__item">
             <span class="material-symbols-outlined">web</span> Website Design
           </div>
           <div class="marquee__item">
-            <span class="material-symbols-outlined">manage_search</span> Search Engine
-            Optimization
+            <span class="material-symbols-outlined">manage_search</span> Search
+            Engine Optimization
           </div>
           <div class="marquee__item">
-            <span class="material-symbols-outlined">movie</span> Digital Media Production
+            <span class="material-symbols-outlined">movie</span> Digital Media
+            Production
           </div>
           <div class="marquee__item">
-            <span class="material-symbols-outlined">ads_click</span> Google Ad Management
+            <span class="material-symbols-outlined">ads_click</span> Google Ad
+            Management
           </div>
           <div class="marquee__item">
-            <span class="material-symbols-outlined">link</span> Link Building Services
+            <span class="material-symbols-outlined">link</span> Link Building
+            Services
           </div>
           <div class="marquee__item">
             <span class="material-symbols-outlined">share</span> Social Media
           </div>
           <div class="marquee__item">
-            <span class="material-symbols-outlined">storefront</span> Amazon Marketing
-            Services
+            <span class="material-symbols-outlined">storefront</span> Amazon
+            Marketing Services
           </div>
           <div class="marquee__item">
             <span class="material-symbols-outlined">mail</span> Email Marketing
@@ -168,31 +169,34 @@ try {
         <!-- List 2 (Duplicate for seamless loop) -->
         <div class="marquee__content" aria-hidden="true">
           <div class="marquee__item">
-            <span class="material-symbols-outlined">troubleshoot</span> Local/Technical
-            SEO
+            <span class="material-symbols-outlined">troubleshoot</span>{" "}
+            Local/Technical SEO
           </div>
           <div class="marquee__item">
             <span class="material-symbols-outlined">web</span> Website Design
           </div>
           <div class="marquee__item">
-            <span class="material-symbols-outlined">manage_search</span> Search Engine
-            Optimization
+            <span class="material-symbols-outlined">manage_search</span> Search
+            Engine Optimization
           </div>
           <div class="marquee__item">
-            <span class="material-symbols-outlined">movie</span> Digital Media Production
+            <span class="material-symbols-outlined">movie</span> Digital Media
+            Production
           </div>
           <div class="marquee__item">
-            <span class="material-symbols-outlined">ads_click</span> Google Ad Management
+            <span class="material-symbols-outlined">ads_click</span> Google Ad
+            Management
           </div>
           <div class="marquee__item">
-            <span class="material-symbols-outlined">link</span> Link Building Services
+            <span class="material-symbols-outlined">link</span> Link Building
+            Services
           </div>
           <div class="marquee__item">
             <span class="material-symbols-outlined">share</span> Social Media
           </div>
           <div class="marquee__item">
-            <span class="material-symbols-outlined">storefront</span> Amazon Marketing
-            Services
+            <span class="material-symbols-outlined">storefront</span> Amazon
+            Marketing Services
           </div>
           <div class="marquee__item">
             <span class="material-symbols-outlined">mail</span> Email Marketing
@@ -215,66 +219,64 @@ try {
       </header>
 
       <div class="services__grid" data-reveal-group>
-        {
-          services.map((s) => (
-            <article class="service-card" data-service-card>
-              <div class="service-card__stage" aria-hidden="true">
+        {services.map((s) => (
+          <article class="service-card" data-service-card>
+            <div class="service-card__stage" aria-hidden="true">
+              <img
+                class="service-card__blob"
+                src="/grm-web-assets/blue-circular-background-graphic.svg"
+                alt=""
+                width="869"
+                height="663"
+                loading="lazy"
+              />
+              <img
+                class="service-card__main"
+                data-card-main
+                src={s.main.src}
+                alt=""
+                width={s.main.w}
+                height={s.main.h}
+                loading="lazy"
+              />
+              {s.accents.map((acc) => (
                 <img
-                  class="service-card__blob"
-                  src="/grm-web-assets/blue-circular-background-graphic.svg"
+                  class:list={[
+                    "service-card__accent",
+                    acc.placement && `service-card__accent--${acc.placement}`,
+                  ]}
+                  data-card-accent
+                  data-dx={acc.dx}
+                  data-dy={acc.dy}
+                  data-rot={acc.rot}
+                  src={acc.src}
                   alt=""
-                  width="869"
-                  height="663"
+                  width={acc.w}
+                  height={acc.h}
                   loading="lazy"
                 />
-                <img
-                  class="service-card__main"
-                  data-card-main
-                  src={s.main.src}
-                  alt=""
-                  width={s.main.w}
-                  height={s.main.h}
-                  loading="lazy"
-                />
-                {s.accents.map((acc) => (
-                  <img
-                    class:list={[
-                      "service-card__accent",
-                      acc.placement && `service-card__accent--${acc.placement}`,
-                    ]}
-                    data-card-accent
-                    data-dx={acc.dx}
-                    data-dy={acc.dy}
-                    data-rot={acc.rot}
-                    src={acc.src}
-                    alt=""
-                    width={acc.w}
-                    height={acc.h}
-                    loading="lazy"
-                  />
-                ))}
-              </div>
-              <h3 class="service-card__title">
-                <a href={s.href} class="service-card__title-link">
-                  {s.title}
-                </a>
-              </h3>
-              <p class="service-card__text">{s.text}</p>
-              <div class="service-card__action">
-                <a
-                  href={s.href}
-                  class="service-card__link"
-                  aria-label={`View ${s.title} service details`}
-                >
-                  <span>View Service</span>
-                  <span class="material-symbols-outlined" aria-hidden="true">
-                    arrow_forward
-                  </span>
-                </a>
-              </div>
-            </article>
-          ))
-        }
+              ))}
+            </div>
+            <h3 class="service-card__title">
+              <a href={s.href} class="service-card__title-link">
+                {s.title}
+              </a>
+            </h3>
+            <p class="service-card__text">{s.text}</p>
+            <div class="service-card__action">
+              <a
+                href={s.href}
+                class="service-card__link"
+                aria-label={`View ${s.title} service details`}
+              >
+                <span>View Service</span>
+                <span class="material-symbols-outlined" aria-hidden="true">
+                  arrow_forward
+                </span>
+              </a>
+            </div>
+          </article>
+        ))}
       </div>
 
       <div class="services__cta" data-reveal>
@@ -305,27 +307,25 @@ try {
       </header>
 
       <div class="why__grid" data-why-grid>
-        {
-          values.map((v) => (
-            <div class="value" data-value-card>
-              <div class="value__medallion" aria-hidden="true">
-                <span class="value__orbit" />
-                <div class="value__icon">
-                  <img
-                    class="value__main-img"
-                    src={v.img}
-                    alt=""
-                    width={v.w}
-                    height={v.h}
-                    loading="lazy"
-                  />
-                </div>
+        {values.map((v) => (
+          <div class="value" data-value-card>
+            <div class="value__medallion" aria-hidden="true">
+              <span class="value__orbit" />
+              <div class="value__icon">
+                <img
+                  class="value__main-img"
+                  src={v.img}
+                  alt=""
+                  width={v.w}
+                  height={v.h}
+                  loading="lazy"
+                />
               </div>
-              <h3 class="value__title">{v.title}</h3>
-              <p class="value__text">{v.text}</p>
             </div>
-          ))
-        }
+            <h3 class="value__title">{v.title}</h3>
+            <p class="value__text">{v.text}</p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
@@ -340,29 +340,27 @@ try {
 
       <div class="process__layout">
         <div class="process__list" data-reveal>
-          {
-            steps.map((step, i) => (
-              <details
-                class="step"
-                name="process-steps"
-                open={i === 0}
-                data-step={i}
-              >
-                <summary class="step__summary">
-                  <span class="step__num">{i + 1}</span>
-                  <span class="step__title">{step.title}</span>
-                  <span class="step__tag">{step.tag}</span>
-                  <span
-                    class="material-symbols-outlined step__chevron"
-                    aria-hidden="true"
-                  >
-                    expand_more
-                  </span>
-                </summary>
-                <p class="step__body">{step.text}</p>
-              </details>
-            ))
-          }
+          {steps.map((step, i) => (
+            <details
+              class="step"
+              name="process-steps"
+              open={i === 0}
+              data-step={i}
+            >
+              <summary class="step__summary">
+                <span class="step__num">{i + 1}</span>
+                <span class="step__title">{step.title}</span>
+                <span class="step__tag">{step.tag}</span>
+                <span
+                  class="material-symbols-outlined step__chevron"
+                  aria-hidden="true"
+                >
+                  expand_more
+                </span>
+              </summary>
+              <p class="step__body">{step.text}</p>
+            </details>
+          ))}
         </div>
 
         <div
@@ -372,8 +370,10 @@ try {
           data-reveal
         >
           <div class="process__stage-progress">
-            <div class="process__stage-progress-bar" id="process-progress-bar">
-            </div>
+            <div
+              class="process__stage-progress-bar"
+              id="process-progress-bar"
+            ></div>
           </div>
           <img
             class="process__stage-blob"
@@ -383,52 +383,46 @@ try {
             height="663"
             loading="lazy"
           />
-          {
-            steps.map((step, i) => (
-              <div class="process__visual" data-visual={i}>
+          {steps.map((step, i) => (
+            <div class="process__visual" data-visual={i}>
+              <img
+                class="process__visual-main"
+                src={step.main.src}
+                alt=""
+                width={step.main.w}
+                height={step.main.h}
+                loading="lazy"
+              />
+              {step.floats.map((f) => (
                 <img
-                  class="process__visual-main"
-                  src={step.main.src}
+                  class:list={[
+                    "process__visual-float",
+                    f.placement && `process__visual-float--${f.placement}`,
+                  ]}
+                  data-float
+                  src={f.src}
                   alt=""
-                  width={step.main.w}
-                  height={step.main.h}
+                  width={f.w}
+                  height={f.h}
                   loading="lazy"
                 />
-                {step.floats.map((f) => (
-                  <img
-                    class:list={[
-                      "process__visual-float",
-                      f.placement && `process__visual-float--${f.placement}`,
-                    ]}
-                    data-float
-                    src={f.src}
-                    alt=""
-                    width={f.w}
-                    height={f.h}
-                    loading="lazy"
-                  />
-                ))}
-              </div>
-            ))
-          }
+              ))}
+            </div>
+          ))}
           <div class="process__stage-footer">
             <span class="process__stage-label">
-              Step <span id="process-step-label">1</span> of {steps.length} ·{
-                " "
-              }
+              Step <span id="process-step-label">1</span> of {steps.length} ·{" "}
               <span id="process-step-tag">{steps[0].tag}</span>
             </span>
             <div class="process__stage-dots">
-              {
-                steps.map((_, i) => (
-                  <button
-                    type="button"
-                    class:list={["process__dot", { "is-active": i === 0 }]}
-                    data-step-dot={i}
-                    tabindex="-1"
-                  />
-                ))
-              }
+              {steps.map((_, i) => (
+                <button
+                  type="button"
+                  class:list={["process__dot", { "is-active": i === 0 }]}
+                  data-step-dot={i}
+                  tabindex="-1"
+                />
+              ))}
             </div>
           </div>
         </div>
@@ -453,64 +447,62 @@ try {
               id="work-gallery-prev"
               aria-label="Previous project card"
             >
-              <span class="material-symbols-outlined" aria-hidden="true"
-                >chevron_left</span
-              >
+              <span class="material-symbols-outlined" aria-hidden="true">
+                chevron_left
+              </span>
             </button>
 
             <div class="work-gallery__viewport" id="work-gallery-viewport">
               <div class="work-gallery__track" id="work-gallery-track">
-                {
-                  sliderCards.map((project, i) => (
-                    <article
-                      class:list={[
-                        "work-card",
-                        { "is-active": i === homepageProjects.length },
-                      ]}
-                      data-card-index={i}
-                      data-real-index={i % homepageProjects.length}
-                      aria-hidden={
-                        i < homepageProjects.length ||
-                        i >= homepageProjects.length * 2
-                          ? "true"
-                          : undefined
-                      }
-                    >
+                {sliderCards.map((project, i) => (
+                  <article
+                    class:list={[
+                      "work-card",
+                      { "is-active": i === homepageProjects.length },
+                    ]}
+                    data-card-index={i}
+                    data-real-index={i % homepageProjects.length}
+                    aria-hidden={
+                      i < homepageProjects.length ||
+                      i >= homepageProjects.length * 2
+                        ? "true"
+                        : undefined
+                    }
+                  >
+                    <img
+                      class="work-card__bg"
+                      src={project.img}
+                      alt=""
+                      loading="lazy"
+                      width="800"
+                      height="1050"
+                    />
+                    <div class="work-card__overlay" aria-hidden="true" />
+                    <div class="work-card__center">
                       <img
-                        class="work-card__bg"
-                        src={project.img}
-                        alt=""
+                        class:list={["work-card__logo", project.logoClass]}
+                        src={project.logo}
+                        alt={project.title}
                         loading="lazy"
-                        width="800"
-                        height="1050"
                       />
-                      <div class="work-card__overlay" aria-hidden="true" />
-                      <div class="work-card__center">
-                        <img
-                          class:list={["work-card__logo", project.logoClass]}
-                          src={project.logo}
-                          alt={project.title}
-                          loading="lazy"
-                        />
-                      </div>
-                      <div class="work-card__action">
-                        <a
-                          href={project.href}
-                          class="btn btn--primary work-card__btn"
-                          tabindex={i === homepageProjects.length ? "0" : "-1"}
+                    </div>
+                    <div class="work-card__action">
+                      <a
+                        href={project.href}
+                        class="btn btn--primary work-card__btn"
+                        tabindex={i === homepageProjects.length ? "0" : "-1"}
+                      >
+                        <span>View Project</span>
+                        <span
+                          class="material-symbols-outlined"
+                          aria-hidden="true"
                         >
-                          <span>View Project</span>
-                          <span
-                            class="material-symbols-outlined"
-                            aria-hidden="true"
-                          >
-                            arrow_forward
-                          </span>
-                        </a>
-                      </div>
-                    </article>
-                  ))
-                }
+                          arrow_forward
+                        </span>
+                      </a>
+                    </div>
+                  </article>
+                ))}
               </div>
             </div>
 
@@ -520,9 +512,9 @@ try {
               id="work-gallery-next"
               aria-label="Next project card"
             >
-              <span class="material-symbols-outlined" aria-hidden="true"
-                >chevron_right</span
-              >
+              <span class="material-symbols-outlined" aria-hidden="true">
+                chevron_right
+              </span>
             </button>
           </div>
 
@@ -532,18 +524,16 @@ try {
             role="tablist"
             aria-label="Project slide navigation"
           >
-            {
-              homepageProjects.map((p, idx) => (
-                <button
-                  type="button"
-                  role="tab"
-                  class:list={["work-gallery__dot", { "is-active": idx === 0 }]}
-                  data-dot-index={idx}
-                  aria-label={`Go to ${p.title}`}
-                  aria-selected={idx === 0 ? "true" : "false"}
-                />
-              ))
-            }
+            {homepageProjects.map((p, idx) => (
+              <button
+                type="button"
+                role="tab"
+                class:list={["work-gallery__dot", { "is-active": idx === 0 }]}
+                data-dot-index={idx}
+                aria-label={`Go to ${p.title}`}
+                aria-selected={idx === 0 ? "true" : "false"}
+              />
+            ))}
           </div>
         </div>
 
@@ -573,9 +563,9 @@ try {
           </div>
 
           <div class="work__clients">
-            <span class="work__clients-label"
-              >Trusted by local businesses like</span
-            >
+            <span class="work__clients-label">
+              Trusted by local businesses like
+            </span>
             <div class="work__logos">
               <img
                 src="/grm-graphic-samples/glowing-results-skin-spa-logo-white.webp"
@@ -634,12 +624,12 @@ try {
             <li>Local citations &amp; directory listings</li>
             <li>Location pages built to rank</li>
           </ul>
-          <a href="#consultation" class="feature__link"
-            >Talk to an SEO expert <span
-              class="material-symbols-outlined"
-              aria-hidden="true">arrow_forward</span
-            ></a
-          >
+          <a href="#consultation" class="feature__link">
+            Talk to an SEO expert{" "}
+            <span class="material-symbols-outlined" aria-hidden="true">
+              arrow_forward
+            </span>
+          </a>
         </div>
       </div>
 
@@ -676,86 +666,84 @@ try {
             <li>Conversion &amp; call tracking</li>
             <li>Clear monthly performance reports</li>
           </ul>
-          <a href="#consultation" class="feature__link"
-            >Plan my ad strategy <span
-              class="material-symbols-outlined"
-              aria-hidden="true">arrow_forward</span
-            ></a
-          >
+          <a href="#consultation" class="feature__link">
+            Plan my ad strategy{" "}
+            <span class="material-symbols-outlined" aria-hidden="true">
+              arrow_forward
+            </span>
+          </a>
         </div>
       </div>
     </div>
   </section>
 
   <!-- KNOWLEDGE CENTER (renders only when posts are available) -->
-  {
-    posts.length > 0 && (
-      <section class="section knowledge">
-        <div class="container">
-          <header class="section-head" data-reveal>
-            <span class="eyebrow">Knowledge Center</span>
-            <h2 class="section-title">
-              Tips &amp; Tricks For Local Businesses To Get More Customers
-            </h2>
-          </header>
+  {posts.length > 0 && (
+    <section class="section knowledge">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <span class="eyebrow">Knowledge Center</span>
+          <h2 class="section-title">
+            Tips &amp; Tricks For Local Businesses To Get More Customers
+          </h2>
+        </header>
 
-          <div class="knowledge__grid" data-reveal-group>
-            {posts.map((post) => (
-              <article class="post-card">
+        <div class="knowledge__grid" data-reveal-group>
+          {posts.map((post) => (
+            <article class="post-card">
+              <a
+                class="post-card__media"
+                href={`/blog/${post.slug}`}
+                tabindex="-1"
+                aria-hidden="true"
+              >
+                {post.featuredImage?.node?.sourceUrl ? (
+                  <img
+                    src={post.featuredImage.node.sourceUrl}
+                    alt=""
+                    loading="lazy"
+                    width="600"
+                    height="375"
+                  />
+                ) : (
+                  <img
+                    class="post-card__placeholder"
+                    src="/grm-web-assets/file-in-folder-graphic.svg"
+                    alt=""
+                    loading="lazy"
+                    width="183"
+                    height="237"
+                  />
+                )}
+              </a>
+              <div class="post-card__body">
+                <h3 class="post-card__title">
+                  <a href={`/blog/${post.slug}`}>{post.title}</a>
+                </h3>
+                <p class="post-card__excerpt" set:html={post.excerpt} />
                 <a
-                  class="post-card__media"
+                  class="post-card__more"
                   href={`/blog/${post.slug}`}
-                  tabindex="-1"
-                  aria-hidden="true"
+                  aria-label={`Read more: ${post.title}`}
                 >
-                  {post.featuredImage?.node?.sourceUrl ? (
-                    <img
-                      src={post.featuredImage.node.sourceUrl}
-                      alt=""
-                      loading="lazy"
-                      width="600"
-                      height="375"
-                    />
-                  ) : (
-                    <img
-                      class="post-card__placeholder"
-                      src="/grm-web-assets/file-in-folder-graphic.svg"
-                      alt=""
-                      loading="lazy"
-                      width="183"
-                      height="237"
-                    />
-                  )}
+                  Read More{" "}
+                  <span class="material-symbols-outlined" aria-hidden="true">
+                    chevron_right
+                  </span>
                 </a>
-                <div class="post-card__body">
-                  <h3 class="post-card__title">
-                    <a href={`/blog/${post.slug}`}>{post.title}</a>
-                  </h3>
-                  <p class="post-card__excerpt" set:html={post.excerpt} />
-                  <a
-                    class="post-card__more"
-                    href={`/blog/${post.slug}`}
-                    aria-label={`Read more: ${post.title}`}
-                  >
-                    Read More{" "}
-                    <span class="material-symbols-outlined" aria-hidden="true">
-                      chevron_right
-                    </span>
-                  </a>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          <div class="knowledge__cta">
-            <a href="/blog" class="btn btn--primary">
-              View All Blogs
-            </a>
-          </div>
+              </div>
+            </article>
+          ))}
         </div>
-      </section>
-    )
-  }
+
+        <div class="knowledge__cta">
+          <a href="/blog" class="btn btn--primary">
+            View All Blogs
+          </a>
+        </div>
+      </div>
+    </section>
+  )}
 
   <!-- CONSULTATION -->
   <section class="consult" id="consultation">
@@ -851,15 +839,15 @@ try {
         </p>
         <ul class="consult__contact">
           <li>
-            <span class="material-symbols-outlined" aria-hidden="true"
-              >call</span
-            >
+            <span class="material-symbols-outlined" aria-hidden="true">
+              call
+            </span>
             <a href="tel:+16163009868">(616) 300-9868</a>
           </li>
           <li>
-            <span class="material-symbols-outlined" aria-hidden="true"
-              >mail</span
-            >
+            <span class="material-symbols-outlined" aria-hidden="true">
+              mail
+            </span>
             <a href="mailto:team@goodrep.media">team@goodrep.media</a>
           </li>
         </ul>
@@ -2433,12 +2421,11 @@ try {
 
     .step__tag {
       font-family: var(--font-body);
-      font-size: 0.75rem;
-      font-weight: 600;
+      font-size: 0.7rem;
+      font-weight: 500;
       letter-spacing: 0.04em;
       text-transform: uppercase;
       color: var(--color-cyan-dark);
-      background: var(--color-cyan-soft);
       padding: 0.25rem 0.65rem;
       border-radius: 999px;
     }

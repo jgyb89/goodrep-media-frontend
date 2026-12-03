@@ -13,18 +13,11 @@ const pageSchema = {
   description: pageDescription,
   url: "https://goodrep.media/chat/",
   mainEntity: {
-    "@type": "LocalBusiness",
+    "@type": "Organization",
     name: "Good Rep Media",
     telephone: "+1-616-300-9868",
     email: "team@goodrep.media",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "O-745 Lake Michigan Dr. NW",
-      addressLocality: "Grand Rapids",
-      addressRegion: "MI",
-      postalCode: "49534",
-      addressCountry: "US",
-    },
+    areaServed: "United States",
   },
 };
 
@@ -37,7 +30,7 @@ const perks = [
   {
     icon: "groups",
     title: "1-on-1 With Real Strategists",
-    desc: "Speak with experienced in-house pros in Grand Rapids — never an outsourced call center.",
+    desc: "Speak with experienced in-house pros — never an outsourced call center.",
   },
   {
     icon: "verified_user",

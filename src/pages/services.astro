@@ -29,7 +29,6 @@ const readyData = {
       height: 780,
       parallax: -28,
     },
-    
   },
 };
 
@@ -362,12 +361,13 @@ const servicesList = [
 
 const serviceHubSchema = {
   "@type": "Service",
-  "name": "Full-Service Digital Marketing Services",
-  "provider": {
-    "@id": "https://goodrep.media/#organization"
+  name: "Full-Service Digital Marketing Services",
+  provider: {
+    "@id": "https://goodrep.media/#organization",
   },
-  "areaServed": "Grand Rapids, MI",
-  "description": "Comprehensive digital marketing services for small businesses including Web Design, eCommerce, Local SEO, Technical SEO, Link Building, PPC Advertising, Social Media, Digital Media, Video Production, Amazon Marketing, Email Marketing, and SMS Marketing."
+  areaServed: "United States",
+  description:
+    "Comprehensive digital marketing services for small businesses including Web Design, eCommerce, Local SEO, Technical SEO, Link Building, PPC Advertising, Social Media, Digital Media, Video Production, Amazon Marketing, Email Marketing, and SMS Marketing.",
 };
 ---
 
@@ -380,12 +380,12 @@ const serviceHubSchema = {
   <section class="services-hero">
     <div class="container services-hero__container">
       <div class="services-hero__content" data-reveal>
-        <span class="services-hero__kicker">FULL-SERVICE DIGITAL MARKETING</span
-        >
+        <span class="services-hero__kicker">
+          FULL-SERVICE DIGITAL MARKETING
+        </span>
         <h1 class="services-hero__title">
-          Everything Your Small Business Needs To <span class="text-cyan"
-            >Scale Online</span
-          >
+          Everything Your Small Business Needs To{" "}
+          <span class="text-cyan">Scale Online</span>
         </h1>
         <p class="services-hero__lead">
           From high-converting custom websites to full-funnel search and paid
@@ -393,12 +393,12 @@ const serviceHubSchema = {
           marketing into measurable revenue.
         </p>
         <div class="services-hero__actions">
-          <a href="#consultation" class="btn btn--primary"
-            >Book Free 30-Min Strategy Call</a
-          >
-          <a href="#services-catalog" class="btn btn--outline"
-            >Browse All Services</a
-          >
+          <a href="#consultation" class="btn btn--primary">
+            Book Free 30-Min Strategy Call
+          </a>
+          <a href="#services-catalog" class="btn btn--outline">
+            Browse All Services
+          </a>
         </div>
       </div>
 
@@ -422,13 +422,11 @@ const serviceHubSchema = {
     <div class="container services-nav__container">
       <span class="services-nav__label">Jump to:</span>
       <div class="services-nav__pills">
-        {
-          servicesList.map((s) => (
-            <a class="services-nav__pill" href={`#${s.id}`}>
-              {s.shortName || s.kicker.split("&")[0].trim()}
-            </a>
-          ))
-        }
+        {servicesList.map((s) => (
+          <a class="services-nav__pill" href={`#${s.id}`}>
+            {s.shortName || s.kicker.split("&")[0].trim()}
+          </a>
+        ))}
       </div>
     </div>
   </nav>
@@ -437,70 +435,70 @@ const serviceHubSchema = {
   <section class="section services-catalog" id="services-catalog">
     <div class="container">
       <div class="services-catalog__list">
-        {
-          servicesList.map((service, idx) => (
-            <article
-              class:list={[
-                "service-block",
-                { "service-block--reverse": idx % 2 === 1 },
-              ]}
-              id={service.id}
-              data-reveal
-            >
-              <div class="service-block__media">
-                <div class="service-block__frame" aria-hidden="true">
-                  <div class="service-block__circle">
-                    <img
-                      class="service-block__main"
-                      src={service.main.src}
-                      alt={service.title}
-                      width="160"
-                      height="160"
-                      data-no-lightbox
-                      loading="lazy"
-                    />
-                  </div>
-                  {service.accents.map((acc) => (
-                    <img
-                      class:list={[
-                        "service-block__accent",
-                        acc.placement && `service-block__accent--${acc.placement}`,
-                      ]}
-                      data-float
-                      src={acc.src}
-                      alt=""
-                      width="240"
-                      height="240"
-                      data-no-lightbox
-                      loading="lazy"
-                    />
-                  ))}
+        {servicesList.map((service, idx) => (
+          <article
+            class:list={[
+              "service-block",
+              { "service-block--reverse": idx % 2 === 1 },
+            ]}
+            id={service.id}
+            data-reveal
+          >
+            <div class="service-block__media">
+              <div class="service-block__frame" aria-hidden="true">
+                <div class="service-block__circle">
+                  <img
+                    class="service-block__main"
+                    src={service.main.src}
+                    alt={service.title}
+                    width="160"
+                    height="160"
+                    data-no-lightbox
+                    loading="lazy"
+                  />
                 </div>
+                {service.accents.map((acc) => (
+                  <img
+                    class:list={[
+                      "service-block__accent",
+                      acc.placement &&
+                        `service-block__accent--${acc.placement}`,
+                    ]}
+                    data-float
+                    src={acc.src}
+                    alt=""
+                    width="240"
+                    height="240"
+                    data-no-lightbox
+                    loading="lazy"
+                  />
+                ))}
               </div>
+            </div>
 
-              <div class="service-block__content">
-                <span class="eyebrow">{service.kicker}</span>
-                <h2 class="service-block__title">{service.title}</h2>
-                <p class="service-block__text">{service.desc}</p>
+            <div class="service-block__content">
+              <span class="eyebrow">{service.kicker}</span>
+              <h2 class="service-block__title">{service.title}</h2>
+              <p class="service-block__text">{service.desc}</p>
 
-                <ul class="checklist">
-                  {service.features.map((feat) => (
-                    <li>{feat}</li>
-                  ))}
-                </ul>
+              <ul class="checklist">
+                {service.features.map((feat) => (
+                  <li>{feat}</li>
+                ))}
+              </ul>
 
-                <div class="service-block__cta">
-                  <a
-                    href={service.href || "#consultation"}
-                    class="btn btn--primary"
-                  >
-                    Get Started With {service.shortName || service.kicker.split("&")[0].trim()}
-                  </a>
-                </div>
+              <div class="service-block__cta">
+                <a
+                  href={service.href || "#consultation"}
+                  class="btn btn--primary"
+                >
+                  Get Started With{" "}
+                  {service.shortName || service.kicker.split("&")[0].trim()}
+                </a>
               </div>
-            </article>
-          ))
-        }
+            </div>
+          </article>
+        ))}
       </div>
     </div>
   </section>
@@ -780,8 +778,6 @@ const serviceHubSchema = {
       font-size: 0.82rem;
       font-weight: 600;
       color: var(--color-dark);
-      background: var(--color-bg);
-      border: 1px solid var(--color-border);
       padding: 0.35rem 0.85rem;
       border-radius: 999px;
       text-decoration: none;
@@ -790,8 +786,6 @@ const serviceHubSchema = {
     }
 
     .services-nav__pill:hover {
-      background: var(--color-cyan-soft);
-      border-color: var(--color-cyan);
       color: var(--color-cyan-dark);
     }
 
@@ -866,17 +860,23 @@ const serviceHubSchema = {
       border-radius: 50%;
       background: #ffffff;
       border: 1px solid rgba(27, 196, 217, 0.25);
-      box-shadow: 0 14px 28px rgba(15, 23, 42, 0.08), 0 4px 12px rgba(27, 196, 217, 0.1);
+      box-shadow:
+        0 14px 28px rgba(15, 23, 42, 0.08),
+        0 4px 12px rgba(27, 196, 217, 0.1);
       display: flex;
       align-items: center;
       justify-content: center;
       z-index: 2;
-      transition: transform 0.45s ease, box-shadow 0.45s ease;
+      transition:
+        transform 0.45s ease,
+        box-shadow 0.45s ease;
     }
 
     .service-block:hover .service-block__circle {
       transform: translate(-50%, -54%) scale(1.03);
-      box-shadow: 0 20px 38px rgba(15, 23, 42, 0.12), 0 6px 18px rgba(27, 196, 217, 0.16);
+      box-shadow:
+        0 20px 38px rgba(15, 23, 42, 0.12),
+        0 6px 18px rgba(27, 196, 217, 0.16);
     }
 
     .service-block__main {
@@ -943,6 +943,5 @@ const serviceHubSchema = {
     .service-block__cta {
       margin-top: 2rem;
     }
-
   </style>
 </MainLayout>
